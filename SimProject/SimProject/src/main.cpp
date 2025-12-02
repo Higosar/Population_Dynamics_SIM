@@ -1,4 +1,4 @@
-#include <SDL3/SDL.h>
+﻿#include <SDL3/SDL.h>
 #include <stdio.h>
 #include <libs/imgui/backends/imgui_impl_sdlrenderer3.h>
 #include <libs/imgui/backends/imgui_impl_sdl3.h>
@@ -35,8 +35,13 @@ int main(int argc, char* argv[])
 	ImGui_ImplSDLRenderer3_Init(renderer);
 
 	float curTime = 0.f;
-
 	bool running = true;
+	bool done = false;
+	bool opened = true;
+	bool checkbox1 = false;
+	bool checkbox2 = false;
+	float value1 = 0.1f;
+	int zoom = 1;
 
 	while (running)
 	{
@@ -53,6 +58,27 @@ int main(int argc, char* argv[])
 		ImGui_ImplSDLRenderer3_NewFrame();
 		ImGui_ImplSDL3_NewFrame();
 		ImGui::NewFrame();
+
+		ImGui::SetNextWindowSize(ImVec2(200,300));
+		if (ImGui::Begin("Menu", &opened, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize)) {
+
+			if (ImGui::Button("Start")) {
+
+			}
+			if (ImGui::Button("Stop")) {
+
+			}
+			if (ImGui::Button("Reset")) {
+
+			}
+
+			ImGui::Checkbox("Turn On/Off", &checkbox1);
+			ImGui::Checkbox("Turn On/Off No2", &checkbox2);
+
+			ImGui::SliderFloat("Slider 1", &value1, 0.0f, 10.0f);
+			ImGui::SliderInt("Zoom", &zoom, 0, 10);
+		}
+		ImGui::End();
 
 		TimerManager::Update();
 		TimerManager::SetTimerByEvent(FunctionTest, 5, TimerManager::deltaTime);
